@@ -1,0 +1,291 @@
+// Auto-generated dictionary (immigration / healthcare guides).
+export default {
+  rw: {
+    // --- Shared ---
+    "Back to Services": "Subira ku Serivisi",
+
+    // --- Immigration: header & selector ---
+    "Rwanda Immigration & Student Permits": "Ubwimukirane mu Rwanda n'Uruhusa rw'Abanyeshuri",
+    "Directorate General of Immigration and Emigration (DGIE) Guidelines": "Amabwiriza y'Ibiro Bikuru Bishinzwe Abinjira n'Abarusohoka (DGIE)",
+    "Where are you coming from? (Select your home region)": "Uturutse he? (Hitamo akarere uturukamo)",
+    "East African Community (EAC)": "Umuryango w'Ibihugu by'Afurika y'Iburasirazuba (EAC)",
+    "Other African Countries": "Ibindi Bihugu byo muri Afurika",
+    "International / Other Continents": "Abaturutse mu Mahanga / Ibindi Migabane",
+    "Entry Visa:": "Viza yo Kwinjira:",
+    "Permit Category:": "Ubwoko bw'Uruhusa:",
+    "Permit Fee:": "Amafaranga y'Uruhusa:",
+    "Required Documents to Apply:": "Inyandiko Zisabwa Gusaba:",
+
+    // --- Immigration: DGIE office ---
+    "Directorate General of Immigration and Emigration (DGIE) Office": "Ibiro Bikuru Bishinzwe Abinjira n'Abarusohoka (DGIE)",
+    "Physical Address:": "Aderesi y'aho iherereye:",
+    "Opposite Ministry of Foreign Affairs": "Ihangane n'Ibiro by'Ububanyi n'Amahanga",
+    "DGIE Hotline & Support:": "Umuhamagaro n'Inkunga bya DGIE:",
+    "Mon - Fri: 7:00 AM – 5:00 PM": "Kuwa mbere - Kuwa gatanu: 7:00 AM – 5:00 PM",
+    "Online Application via IremboGov": "Gusaba kuri Interineti ukoresheje IremboGov",
+    "All student permits are processed digitally online.": "Impapuro zose z'abanyeshuri zikorwa kuri interineti.",
+    "Visit Irembo": "Sura Irembo",
+
+    // --- Immigration: EAC guidelines ---
+    "East African Community (Kenya, Uganda, Tanzania, Burundi, South Sudan, DRC)": "Umuryango w'Ibihugu by'Afurika y'Iburasirazuba (Kenya, Uganda, Tanzaniya, Burundi, Sudani y'Amajyepfo, DRC)",
+    "Visa Free Entry (Up to 6 Months on arrival with National ID or Passport)": "Kwinjira nta Viza (Kugeza ku mezi 6 igihe ugeze, ufite Indangamuntu cyangwa Pasiporo)",
+    "Student Pass / EAC Exemption Certificate": "Uruhusa rw'Umunyeshuri / Icyemezo cyo Kurenganurwa kwa EAC",
+    "FREE for EAC partner states": "NI UBUNTU ku bihugu bagize EAC",
+    "Valid Passport or National ID": "Pasiporo yemewe cyangwa Indangamuntu",
+    "Official Admission / Acceptance Letter from accredited Rwandan University": "Ibaruwa yemewe y'Ukwinjira / Kwemererwa iturutse muri Kaminuza yemewe y'u Rwanda",
+    "Police Clearance Certificate from home country": "Icyemezo cya Polisi cyerekana ko nta byaha ufite, giturutse mu gihugu cyawe",
+    "Passport sized photo with white background": "Ifoto ingana na pasiporo ifite ibara ryera inyuma",
+    "Completed Irembo Student Pass Application form": "Ifishi yuzuye yo Gusaba Uruhusa rw'Umunyeshuri kuri Irembo",
+    "Valid for 1 academic year (renewable)": "Yemewe mu mwaka w'amashuri umwe (ishobora kuvugururwa)",
+
+    // --- Immigration: ECOWAS / SADC guidelines ---
+    "Other African Countries (ECOWAS, SADC, North Africa)": "Ibindi Bihugu byo muri Afurika (ECOWAS, SADC, Afurika y'Amajyaruguru)",
+    "Visa On Arrival (30 Days gratis or standard visitor entry)": "Viza ihabwa ugeze (Iminsi 30 ku buntu cyangwa kwinjira nk'umusura usanzwe)",
+    "Student Visa / Permit (Class H)": "Viza y'Umunyeshuri / Uruhusa (Icyiciro H)",
+    "Gratis or 50,000 RWF (Depending on bilateral agreements)": "Ku buntu cyangwa 50,000 RWF (bitewe n'amasezerano hagati y'ibihugu)",
+    "Valid Passport (at least 6 months validity)": "Pasiporo yemewe (ifite nibura amezi 6 y'uburenganzira)",
+    "Letter of Admission from Rwandan University": "Ibaruwa yo Kwemererwa iturutse muri Kaminuza y'u Rwanda",
+    "Evidence of financial support / sponsorship": "Icyemezo cy'inkunga y'amafaranga / ubufasha",
+    "Police Clearance Certificate with apostille/translation": "Icyemezo cya Polisi gifite apostille/cyahinduwe mu rundi rurimi",
+    "Copy of yellow fever vaccination card": "Kopi y'ikarita y'urukingo rw'umuriro w'umuhondo (yellow fever)",
+    "Valid for duration of study": "Yemewe igihe cyose wiga",
+
+    // --- Immigration: international guidelines ---
+    "International Students (Europe, Americas, Asia, Global)": "Abanyeshuri Mpuzamahanga (Uburayi, Amerika, Aziya, Isi Yose)",
+    "Visa on arrival for 30 days ($50 USD) or prior e-Visa via Irembo": "Viza ihabwa ugeze ku minsi 30 ($50 USD) cyangwa e-Viza mbere ukoresheje Irembo",
+    "Student Visa (Class H)": "Viza y'Umunyeshuri (Icyiciro H)",
+    "50,000 RWF per year": "50,000 RWF ku mwaka",
+    "Original Passport with valid entry visa": "Pasiporo y'umwimerere ifite viza yemewe yo kwinjira",
+    "Official University Recommendation Letter": "Ibaruwa y'ubusabe yemewe iturutse muri Kaminuza",
+    "Criminal Record Certificate from home jurisdiction": "Icyemezo cy'ibyaha giturutse mu gihugu cyawe",
+    "Bank statement showing living maintenance or scholarship proof": "Icyemezo cya banki cyerekana amafaranga yo kubeshaho cyangwa gihamya inkunga y'amashuri",
+    "Medical insurance certificate in Rwanda": "Icyemezo cy'ubwishingizi bw'ubuvuzi mu Rwanda",
+    "1 Year Renewable": "Umwaka 1 Ushobora Kuvugururwa",
+
+    // --- Healthcare: header & insurance ---
+    "Student Healthcare & Insurance": "Ubuvuzi n'Ubwishingizi bw'Abanyeshuri",
+    "Hospitals in Kigali, pharmacies, and Mutuelle de Santé enrollment in Rwanda.": "Ibitaro byo mu Kigali, amavuriro, n'iyandikishwa muri Mutuelle de Santé mu Rwanda.",
+    "Health Insurance (RSSB / Mutuelle de Santé / RAMA)": "Ubwishingizi bw'Ubuzima (RSSB / Mutuelle de Santé / RAMA)",
+    "Universal healthcare coverage for all residents and students.": "Ubwishingizi bw'ubuvuzi ku bantu bose batuye mu gihugu n'abanyeshuri.",
+    "Mutuelle de Santé (Community-Based Insurance):": "Mutuelle de Santé (Ubwishingizi bwa Rubanda):",
+    "• Cost: approx. 3,000 to 7,000 RWF per year depending on Ubudehe category.": "• Ikiguzi: nk'amafaranga 3,000 kugeza kuri 7,000 RWF ku mwaka bitewe n'icyiciro cy'Ubudehe.",
+    "• Covers consultations, standard medications, and hospital admissions.": "• Ikubiyemo kugana muganga, imiti isanzwe, no kwinjizwa mu bitaro.",
+    "• Payable conveniently on your phone via Irembo (*182*3*7#).": "• Wishyurwa byoroshye kuri telefone yawe ukoresheje Irembo (*182*3*7#).",
+    "Private & Student Medical Cards:": "Ikarita z'ubuvuzi z'abikorera ku giti cyabo n'iz'abanyeshuri:",
+    "• Many universities partner with Sanlam, Radiant, or MMI.": "• Kaminuza nyinshi zifatanyabikorwa na Sanlam, Radiant, cyangwa MMI.",
+    "• Accepted directly at top private clinics without upfront cash deposits.": "• Zemewe ako kanya mu mavuriro y'abikorera ku giti cyabo akomeye nta mafaranga y'ibanze usabwa.",
+    "• Check with your university's Student Affairs office upon arrival.": "• Baza ku biro by'Abanyeshuri mu kaminuza yawe igihe ugeze.",
+
+    // --- Healthcare: hospitals ---
+    "Key Hospitals & Clinics in Kigali": "Ibitaro n'Amavuriro Akomeye mu Kigali",
+    "Tertiary Referral & Multi-specialty": "Ibitaro by'ikirenga rwo kohererezwa n'ubuvuzi bw'inzobere nyinshi",
+    "Specialist clinics, emergency ICU, international insurance acceptance": "Amavuriro y'inzobere, ICU y'ubwihutirwa, kwemera ubwishingizi mpuzamahanga",
+    "National Teaching Hospital": "Ibitaro by'Igihugu byo Kwigishamo",
+    "General university hospital, 24/7 student accident & emergency": "Ibitaro rusange bya kaminuza, ubuvuzi bw'ibyago n'ubwihutirwa bw'abanyeshuri amasaha 24/7",
+    "Military & Public Referral Hospital": "Ibitaro bya Gisirikare na Leta byo Kohererezwa",
+    "Comprehensive diagnostics, orthopedics, general medicine": "Isuzuma ryuzuye, kuvura amagufwa, ubuvuzi rusange",
+    "Public District Hospital": "Ibitaro by'Akarere bya Leta",
+    "Primary community care, Mutuelle de Santé primary referrals": "Ubuvuzi bw'ibanze bw'abaturage, kohereza abarwayi muri Mutuelle de Santé",
+    "Features:": "Ibiranga:",
+
+    // --- Healthcare: premium tele-health ---
+    "24/7 Premium Student Tele-Health & Mutuelle Concierge": "Ubuvuzi bwa Telefone bw'Abanyeshuri bwa PREMIUM 24/7 & Umufasha wihariye wa Mutuelle",
+    "PREMIUM CARE": "UBUVUZI BWA PREMIUM",
+    "Instant doctor phone consults, prescription translation, and expedited Mutuelle de Santé enrollment assistance.": "Kugisha inama na muganga ako kanya kuri telefone, guhindura urupapuro rw'imiti mu rundi rurimi, n'ubufasha bwihuse mu kwandikisha muri Mutuelle de Santé.",
+    "Doctor Helpline Connected!": "Umurongo wa Muganga wahujwe!",
+    "Connect with On-Call Doctor": "Hura na Muganga Uhari (On-Call)",
+    "Unlock with Premium": "Fungura ukoresheje Premium",
+  },
+  fr: {
+    // --- Shared ---
+    "Back to Services": "Retour aux services",
+
+    // --- Immigration: header & selector ---
+    "Rwanda Immigration & Student Permits": "Immigration au Rwanda et permis étudiant",
+    "Directorate General of Immigration and Emigration (DGIE) Guidelines": "Directives de la Direction générale de l'immigration et de l'émigration (DGIE)",
+    "Where are you coming from? (Select your home region)": "D'où venez-vous ? (Sélectionnez votre région d'origine)",
+    "East African Community (EAC)": "Communauté d'Afrique de l'Est (EAC)",
+    "Other African Countries": "Autres pays africains",
+    "International / Other Continents": "International / autres continents",
+    "Entry Visa:": "Visa d'entrée :",
+    "Permit Category:": "Catégorie de permis :",
+    "Permit Fee:": "Frais de permis :",
+    "Required Documents to Apply:": "Documents requis pour la demande :",
+
+    // --- Immigration: DGIE office ---
+    "Directorate General of Immigration and Emigration (DGIE) Office": "Bureau de la Direction générale de l'immigration et de l'émigration (DGIE)",
+    "Physical Address:": "Adresse physique :",
+    "Opposite Ministry of Foreign Affairs": "En face du ministère des Affaires étrangères",
+    "DGIE Hotline & Support:": "Ligne d'assistance et support DGIE :",
+    "Mon - Fri: 7:00 AM – 5:00 PM": "Lun - Ven : 7h00 – 17h00",
+    "Online Application via IremboGov": "Demande en ligne via IremboGov",
+    "All student permits are processed digitally online.": "Tous les permis étudiants sont traités numériquement en ligne.",
+    "Visit Irembo": "Visiter Irembo",
+
+    // --- Immigration: EAC guidelines ---
+    "East African Community (Kenya, Uganda, Tanzania, Burundi, South Sudan, DRC)": "Communauté d'Afrique de l'Est (Kenya, Ouganda, Tanzanie, Burundi, Soudan du Sud, RDC)",
+    "Visa Free Entry (Up to 6 Months on arrival with National ID or Passport)": "Entrée sans visa (jusqu'à 6 mois à l'arrivée avec carte d'identité nationale ou passeport)",
+    "Student Pass / EAC Exemption Certificate": "Permis étudiant / certificat d'exemption de la CAE",
+    "FREE for EAC partner states": "GRATUIT pour les États partenaires de la CAE",
+    "Valid Passport or National ID": "Passeport valide ou carte d'identité nationale",
+    "Official Admission / Acceptance Letter from accredited Rwandan University": "Lettre d'admission / d'acceptation officielle d'une université rwandaise accréditée",
+    "Police Clearance Certificate from home country": "Casier judiciaire du pays d'origine",
+    "Passport sized photo with white background": "Photo format passeport sur fond blanc",
+    "Completed Irembo Student Pass Application form": "Formulaire de demande de permis étudiant Irembo dûment rempli",
+    "Valid for 1 academic year (renewable)": "Valable pour 1 année académique (renouvelable)",
+
+    // --- Immigration: ECOWAS / SADC guidelines ---
+    "Other African Countries (ECOWAS, SADC, North Africa)": "Autres pays africains (CEDEAO, SADC, Afrique du Nord)",
+    "Visa On Arrival (30 Days gratis or standard visitor entry)": "Visa à l'arrivée (30 jours gratuits ou entrée visiteur standard)",
+    "Student Visa / Permit (Class H)": "Visa / permis étudiant (classe H)",
+    "Gratis or 50,000 RWF (Depending on bilateral agreements)": "Gratuit ou 50 000 RWF (selon les accords bilatéraux)",
+    "Valid Passport (at least 6 months validity)": "Passeport valide (au moins 6 mois de validité)",
+    "Letter of Admission from Rwandan University": "Lettre d'admission d'une université rwandaise",
+    "Evidence of financial support / sponsorship": "Preuve de soutien financier / parrainage",
+    "Police Clearance Certificate with apostille/translation": "Casier judiciaire avec apostille/traduction",
+    "Copy of yellow fever vaccination card": "Copie de la carte de vaccination contre la fièvre jaune",
+    "Valid for duration of study": "Valable pour la durée des études",
+
+    // --- Immigration: international guidelines ---
+    "International Students (Europe, Americas, Asia, Global)": "Étudiants internationaux (Europe, Amériques, Asie, monde entier)",
+    "Visa on arrival for 30 days ($50 USD) or prior e-Visa via Irembo": "Visa à l'arrivée pour 30 jours (50 USD) ou e-Visa préalable via Irembo",
+    "Student Visa (Class H)": "Visa étudiant (classe H)",
+    "50,000 RWF per year": "50 000 RWF par an",
+    "Original Passport with valid entry visa": "Passeport original avec visa d'entrée valide",
+    "Official University Recommendation Letter": "Lettre de recommandation officielle de l'université",
+    "Criminal Record Certificate from home jurisdiction": "Casier judiciaire de votre juridiction d'origine",
+    "Bank statement showing living maintenance or scholarship proof": "Relevé bancaire prouvant les moyens de subsistance ou une bourse",
+    "Medical insurance certificate in Rwanda": "Certificat d'assurance médicale au Rwanda",
+    "1 Year Renewable": "1 an renouvelable",
+
+    // --- Healthcare: header & insurance ---
+    "Student Healthcare & Insurance": "Soins de santé et assurance des étudiants",
+    "Hospitals in Kigali, pharmacies, and Mutuelle de Santé enrollment in Rwanda.": "Hôpitaux à Kigali, pharmacies et inscription à la Mutuelle de Santé au Rwanda.",
+    "Health Insurance (RSSB / Mutuelle de Santé / RAMA)": "Assurance santé (RSSB / Mutuelle de Santé / RAMA)",
+    "Universal healthcare coverage for all residents and students.": "Couverture santé universelle pour tous les résidents et étudiants.",
+    "Mutuelle de Santé (Community-Based Insurance):": "Mutuelle de Santé (assurance communautaire) :",
+    "• Cost: approx. 3,000 to 7,000 RWF per year depending on Ubudehe category.": "• Coût : environ 3 000 à 7 000 RWF par an selon la catégorie Ubudehe.",
+    "• Covers consultations, standard medications, and hospital admissions.": "• Couvre les consultations, les médicaments standards et les hospitalisations.",
+    "• Payable conveniently on your phone via Irembo (*182*3*7#).": "• Payable facilement sur votre téléphone via Irembo (*182*3*7#).",
+    "Private & Student Medical Cards:": "Cartes médicales privées et étudiantes :",
+    "• Many universities partner with Sanlam, Radiant, or MMI.": "• De nombreuses universités collaborent avec Sanlam, Radiant ou MMI.",
+    "• Accepted directly at top private clinics without upfront cash deposits.": "• Acceptées directement dans les meilleures cliniques privées sans acompte en espèces.",
+    "• Check with your university's Student Affairs office upon arrival.": "• Renseignez-vous auprès du bureau des affaires étudiantes de votre université à votre arrivée.",
+
+    // --- Healthcare: hospitals ---
+    "Key Hospitals & Clinics in Kigali": "Principaux hôpitaux et cliniques à Kigali",
+    "Tertiary Referral & Multi-specialty": "Soins tertiaires de référence et multi-spécialités",
+    "Specialist clinics, emergency ICU, international insurance acceptance": "Cliniques spécialisées, soins intensifs d'urgence, acceptation des assurances internationales",
+    "National Teaching Hospital": "Hôpital universitaire national",
+    "General university hospital, 24/7 student accident & emergency": "Hôpital universitaire général, urgences et accidents étudiants 24h/24 et 7j/7",
+    "Military & Public Referral Hospital": "Hôpital militaire et public de référence",
+    "Comprehensive diagnostics, orthopedics, general medicine": "Diagnostics complets, orthopédie, médecine générale",
+    "Public District Hospital": "Hôpital de district public",
+    "Primary community care, Mutuelle de Santé primary referrals": "Soins communautaires primaires, référencements primaires de la Mutuelle de Santé",
+    "Features:": "Caractéristiques :",
+
+    // --- Healthcare: premium tele-health ---
+    "24/7 Premium Student Tele-Health & Mutuelle Concierge": "Télé-santé étudiante Premium 24h/24 et 7j/7 et concierge Mutuelle",
+    "PREMIUM CARE": "SOINS PREMIUM",
+    "Instant doctor phone consults, prescription translation, and expedited Mutuelle de Santé enrollment assistance.": "Consultations médicales téléphoniques instantanées, traduction d'ordonnances et aide accélérée à l'inscription à la Mutuelle de Santé.",
+    "Doctor Helpline Connected!": "Ligne d'assistance médicale connectée !",
+    "Connect with On-Call Doctor": "Se connecter à un médecin de garde",
+    "Unlock with Premium": "Débloquer avec Premium",
+  },
+  sw: {
+    // --- Shared ---
+    "Back to Services": "Rudi kwa Huduma",
+
+    // --- Immigration: header & selector ---
+    "Rwanda Immigration & Student Permits": "Uhamiaji wa Rwanda na Vibali vya Wanafunzi",
+    "Directorate General of Immigration and Emigration (DGIE) Guidelines": "Miongozo ya Kurugenzi Kuu ya Uhamiaji na Uhamishaji (DGIE)",
+    "Where are you coming from? (Select your home region)": "Unatoka wapi? (Chagua eneo lako la nyumbani)",
+    "East African Community (EAC)": "Jumuiya ya Afrika Mashariki (EAC)",
+    "Other African Countries": "Nchi Nyingine za Afrika",
+    "International / Other Continents": "Kimataifa / Mabara Mengine",
+    "Entry Visa:": "Viza ya Kuingia:",
+    "Permit Category:": "Aina ya Kibali:",
+    "Permit Fee:": "Ada ya Kibali:",
+    "Required Documents to Apply:": "Nyaraka Zinazohitajika Kuomba:",
+
+    // --- Immigration: DGIE office ---
+    "Directorate General of Immigration and Emigration (DGIE) Office": "Ofisi ya Kurugenzi Kuu ya Uhamiaji na Uhamishaji (DGIE)",
+    "Physical Address:": "Anwani ya Mahali:",
+    "Opposite Ministry of Foreign Affairs": "Kando ya Wizara ya Mambo ya Nje",
+    "DGIE Hotline & Support:": "Simu ya Msaada ya DGIE na Usaidizi:",
+    "Mon - Fri: 7:00 AM – 5:00 PM": "Jumatatu - Ijumaa: 7:00 AM – 5:00 PM",
+    "Online Application via IremboGov": "Maombi ya Mtandaoni kupitia IremboGov",
+    "All student permits are processed digitally online.": "Vibali vyote vya wanafunzi hushughulikiwa kidijitali mtandaoni.",
+    "Visit Irembo": "Tembelea Irembo",
+
+    // --- Immigration: EAC guidelines ---
+    "East African Community (Kenya, Uganda, Tanzania, Burundi, South Sudan, DRC)": "Jumuiya ya Afrika Mashariki (Kenya, Uganda, Tanzania, Burundi, Sudan Kusini, DRC)",
+    "Visa Free Entry (Up to 6 Months on arrival with National ID or Passport)": "Kuingia Bila Viza (Hadi Miezi 6 unapowasili ukiwa na Kitambulisho cha Taifa au Pasipoti)",
+    "Student Pass / EAC Exemption Certificate": "Kibali cha Mwanafunzi / Cheti cha Msamaha cha EAC",
+    "FREE for EAC partner states": "BURE kwa nchi wanachama wa EAC",
+    "Valid Passport or National ID": "Pasipoti Halali au Kitambulisho cha Taifa",
+    "Official Admission / Acceptance Letter from accredited Rwandan University": "Barua Rasmi ya Kuandikishwa / Kukubaliwa kutoka Chuo Kikuu cha Rwanda kilichoidhinishwa",
+    "Police Clearance Certificate from home country": "Cheti cha Polisi cha Kutokuwa na Makosa kutoka nchi yako",
+    "Passport sized photo with white background": "Picha ya ukubwa wa pasipoti yenye mandhari nyeupe",
+    "Completed Irembo Student Pass Application form": "Fomu ya Maombi ya Kibali cha Mwanafunzi ya Irembo iliyojazwa kikamilifu",
+    "Valid for 1 academic year (renewable)": "Inatumika kwa mwaka 1 wa masomo (inaweza kuhuishwa)",
+
+    // --- Immigration: ECOWAS / SADC guidelines ---
+    "Other African Countries (ECOWAS, SADC, North Africa)": "Nchi Nyingine za Afrika (ECOWAS, SADC, Afrika Kaskazini)",
+    "Visa On Arrival (30 Days gratis or standard visitor entry)": "Viza Unapowasili (Siku 30 bure au kuingia kama mgeni wa kawaida)",
+    "Student Visa / Permit (Class H)": "Viza / Kibali cha Mwanafunzi (Daraja H)",
+    "Gratis or 50,000 RWF (Depending on bilateral agreements)": "Bure au 50,000 RWF (Kutegemea makubaliano ya nchi mbili)",
+    "Valid Passport (at least 6 months validity)": "Pasipoti Halali (yenye uhalali wa angalau miezi 6)",
+    "Letter of Admission from Rwandan University": "Barua ya Kuandikishwa kutoka Chuo Kikuu cha Rwanda",
+    "Evidence of financial support / sponsorship": "Uthibitisho wa msaada wa kifedha / udhamini",
+    "Police Clearance Certificate with apostille/translation": "Cheti cha Polisi kilicho na apostille/tafsiri",
+    "Copy of yellow fever vaccination card": "Nakala ya kadi ya chanjo ya homa ya manjano",
+    "Valid for duration of study": "Inatumika kwa muda wote wa masomo",
+
+    // --- Immigration: international guidelines ---
+    "International Students (Europe, Americas, Asia, Global)": "Wanafunzi wa Kimataifa (Ulaya, Amerika, Asia, Dunia Nzima)",
+    "Visa on arrival for 30 days ($50 USD) or prior e-Visa via Irembo": "Viza unapowasili kwa siku 30 ($50 USD) au e-Viza ya mapema kupitia Irembo",
+    "Student Visa (Class H)": "Viza ya Mwanafunzi (Daraja H)",
+    "50,000 RWF per year": "50,000 RWF kwa mwaka",
+    "Original Passport with valid entry visa": "Pasipoti ya Awali yenye viza halali ya kuingia",
+    "Official University Recommendation Letter": "Barua Rasmi ya Mapendekezo ya Chuo Kikuu",
+    "Criminal Record Certificate from home jurisdiction": "Cheti cha Rekodi ya Uhalifu kutoka mamlaka yako ya nyumbani",
+    "Bank statement showing living maintenance or scholarship proof": "Taarifa ya benki inayoonyesha matunzo ya maisha au uthibitisho wa ufadhili wa masomo",
+    "Medical insurance certificate in Rwanda": "Cheti cha bima ya matibabu nchini Rwanda",
+    "1 Year Renewable": "Mwaka 1 Inaweza Kuhuishwa",
+
+    // --- Healthcare: header & insurance ---
+    "Student Healthcare & Insurance": "Huduma za Afya na Bima za Wanafunzi",
+    "Hospitals in Kigali, pharmacies, and Mutuelle de Santé enrollment in Rwanda.": "Hospitali mjini Kigali, maduka ya dawa, na kujiandikisha katika Mutuelle de Santé nchini Rwanda.",
+    "Health Insurance (RSSB / Mutuelle de Santé / RAMA)": "Bima ya Afya (RSSB / Mutuelle de Santé / RAMA)",
+    "Universal healthcare coverage for all residents and students.": "Bima ya afya kwa wakazi wote na wanafunzi.",
+    "Mutuelle de Santé (Community-Based Insurance):": "Mutuelle de Santé (Bima ya Jamii):",
+    "• Cost: approx. 3,000 to 7,000 RWF per year depending on Ubudehe category.": "• Gharama: takriban 3,000 hadi 7,000 RWF kwa mwaka kutegemea jamii ya Ubudehe.",
+    "• Covers consultations, standard medications, and hospital admissions.": "• Inashughulikia ushauri wa daktari, dawa za kawaida, na kulazwa hospitalini.",
+    "• Payable conveniently on your phone via Irembo (*182*3*7#).": "• Inalipika kwa urahisi kwenye simu yako kupitia Irembo (*182*3*7#).",
+    "Private & Student Medical Cards:": "Kadi za Matibabu za Kibinafsi na za Wanafunzi:",
+    "• Many universities partner with Sanlam, Radiant, or MMI.": "• Vyuo vikuu vingi hushirikiana na Sanlam, Radiant, au MMI.",
+    "• Accepted directly at top private clinics without upfront cash deposits.": "• Zinakubaliwa moja kwa moja katika kliniki bora za kibinafsi bila amana ya fedha taslimu.",
+    "• Check with your university's Student Affairs office upon arrival.": "• Uliza ofisi ya Masuala ya Wanafunzi ya chuo kikuu chako unapowasili.",
+
+    // --- Healthcare: hospitals ---
+    "Key Hospitals & Clinics in Kigali": "Hospitali na Kliniki Kuu za Kigali",
+    "Tertiary Referral & Multi-specialty": "Rufaa ya Ngazi ya Juu na Utaalamu Mbalimbali",
+    "Specialist clinics, emergency ICU, international insurance acceptance": "Kliniki za wataalamu, ICU ya dharura, kukubali bima za kimataifa",
+    "National Teaching Hospital": "Hospitali ya Kitaifa ya Kufundishia",
+    "General university hospital, 24/7 student accident & emergency": "Hospitali kuu ya chuo kikuu, dharura na ajali za wanafunzi saa 24/7",
+    "Military & Public Referral Hospital": "Hospitali ya Kijeshi na ya Umma ya Rufaa",
+    "Comprehensive diagnostics, orthopedics, general medicine": "Uchunguzi kamili, mifupa, dawa ya jumla",
+    "Public District Hospital": "Hospitali ya Wilaya ya Umma",
+    "Primary community care, Mutuelle de Santé primary referrals": "Huduma ya msingi ya jamii, rufaa za msingi za Mutuelle de Santé",
+    "Features:": "Vipengele:",
+
+    // --- Healthcare: premium tele-health ---
+    "24/7 Premium Student Tele-Health & Mutuelle Concierge": "Tele-Afya ya Wanafunzi ya Premium 24/7 na Msaidizi wa Mutuelle",
+    "PREMIUM CARE": "HUDUMA YA PREMIUM",
+    "Instant doctor phone consults, prescription translation, and expedited Mutuelle de Santé enrollment assistance.": "Ushauri wa daktari wa simu wa papo hapo, tafsiri ya maagizo ya dawa, na usaidizi wa haraka wa kujiandikisha katika Mutuelle de Santé.",
+    "Doctor Helpline Connected!": "Simu ya Msaada wa Daktari Imeunganishwa!",
+    "Connect with On-Call Doctor": "Ungana na Daktari wa Zamu",
+    "Unlock with Premium": "Fungua kwa Premium",
+  },
+};
