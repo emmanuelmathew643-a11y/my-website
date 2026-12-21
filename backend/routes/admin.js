@@ -88,9 +88,11 @@ router.post('/login', adminLoginGuard, (req, res) => {
     const admins = store.admins || [];
     let admin = admins.find(a => a.email && a.email.toLowerCase() === cleanEmail);
 
-    // Bootstrap the default super admin only when no admin account exists yet.
-    const isDefaultCreds = (cleanEmail === 'admin@studenthub.rw' && cleanPass === 'Admin@2024');
-    if (!admin && admins.length === 0 && isDefaultCreds) {
+    // Development-only convenience bootstrap. Production admin credentials are
+    // created during database initialisation from environment variables.
+    const isDevelopmentBootstrap = process.env.NODE_ENV !== 'production'
+      && cleanEmail === 'admin@studenthub.rw' && cleanPass === 'Admin@2024';
+    if (!admin && admins.length === 0 && isDevelopmentBootstrap) {
       admin = {
         id: uuidv4(),
         name: 'Super Admin',

@@ -7,8 +7,17 @@ const { authMiddleware } = require('../middleware/auth');
 
 const router = express.Router();
 
-const uploadsDir = path.join(__dirname, '..', 'uploads');
+const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, '..');
+const uploadsDir = path.join(dataDir, 'uploads');
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+
+// When the frontend is deployed separately (for example on Cloudflare Pages),
+// uploaded files must resolve against the API host rather than the Pages host.
+const publicApiOrigin = (process.env.PUBLIC_API_URL || '').trim().replace(/\/$/, '');
+const publicUploadUrl = (filename) => {
+  const pathname = `/uploads/${filename}`;
+  return publicApiOrigin ? `${publicApiOrigin}${pathname}` : pathname;
+};
 
 const IMAGE_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
 const VIDEO_EXT = ['.mp4', '.webm', '.mov', '.ogg', '.avi', '.mkv'];
@@ -83,7 +92,7 @@ function handleUpload(req, res) {
       const ext = path.extname(f.filename).toLowerCase();
       const kind = classifyKind(f.mimetype, ext);
       return {
-        url: `/uploads/${f.filename}`,
+        url: publicUploadUrl(f.filename),
         filename: f.filename,
         originalName: f.originalname,
         name: f.originalname,

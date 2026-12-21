@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import adminApi from '../../utils/adminApi';
 import axios from 'axios';
+import { apiBaseUrl } from '../../utils/apiUrl';
 import { PageHeader, StatCard, Card, CardHeader, DataTable, Badge, Button, SearchInput, Pagination, Modal, useToast, useConfirm } from './components/AdminUI';
 import { CreditCard, DollarSign, CheckCircle, Clock, XCircle, Smartphone, Image as ImageIcon, ExternalLink } from 'lucide-react';
 
 // Helper to call payments admin endpoints with the admin token
-const paymentsApi = axios.create({ baseURL: '/api/payments' });
+const paymentsApi = axios.create({ baseURL: `${apiBaseUrl}/payments` });
 paymentsApi.interceptors.request.use((config) => {
   const token = localStorage.getItem('adminToken');
   if (token) config.headers.Authorization = `Bearer ${token}`;

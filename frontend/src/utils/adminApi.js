@@ -1,7 +1,8 @@
 import axios from 'axios';
+import { apiBaseUrl } from './apiUrl';
 
 const adminApi = axios.create({
-  baseURL: '/api/admin',
+  baseURL: `${apiBaseUrl}/admin`,
   headers: {
     'Content-Type': 'application/json',
   },

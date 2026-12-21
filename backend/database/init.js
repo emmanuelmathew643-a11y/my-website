@@ -4,7 +4,11 @@ const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const { assignMissingReferralCodes } = require('../utils/referrals');
 
-const dataDir = path.join(__dirname, '..');
+// Persistent data directory. Defaults to the backend folder for local runs.
+// In production, point DATA_DIR at a mounted persistent disk so the SQLite
+// database survives restarts and redeploys.
+const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, '..');
+if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 // New primary store: a real SQLite database file.
 const sqliteFilePath = path.join(dataDir, 'data.db');
 // Legacy JSON store. Only read once, to migrate existing data into SQLite.
@@ -343,13 +347,20 @@ function initStoreShape() {
     if (!Array.isArray(store[key])) store[key] = [];
   });
 
-  // The platform always needs at least one administrator account.
+  // A public deployment must never start with a predictable administrator
+  // password. Require launch credentials through environment variables.
   if (!store.admins || store.admins.length === 0) {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const initialAdminEmail = String(process.env.INITIAL_ADMIN_EMAIL || '').trim().toLowerCase();
+    const initialAdminPassword = process.env.INITIAL_ADMIN_PASSWORD || '';
+    if (isProduction && (!initialAdminEmail || !initialAdminPassword)) {
+      throw new Error('INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD are required for the first production launch.');
+    }
     store.admins = [{
       id: uuidv4(),
       name: 'Super Admin',
-      email: 'admin@studenthub.rw',
-      password: bcrypt.hashSync('Admin@2024', 10),
+      email: initialAdminEmail || 'admin@studenthub.rw',
+      password: bcrypt.hashSync(initialAdminPassword || 'Admin@2024', 10),
       role: 'super_admin',
       created_at: new Date().toISOString(),
       last_login: null

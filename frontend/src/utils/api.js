@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { apiBaseUrl } from './apiUrl';
 
 // The "Remember me" choice decides where the session is stored:
 //  - checked  -> localStorage (survives browser restarts)
@@ -43,7 +44,7 @@ export const clearSession = () => {
 };
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: apiBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },

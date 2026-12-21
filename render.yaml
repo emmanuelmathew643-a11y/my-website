@@ -1,0 +1,80 @@
+# Render Blueprint for Student Hub Rwanda.
+#
+# One Node service serves both the built React frontend and the API, with a
+# persistent disk mounted at /var/data for the SQLite database and uploads.
+#
+# How to use:
+#   1. Push this repository to GitHub.
+#   2. In Render: New > Blueprint > connect the repo. Render reads this file.
+#   3. Fill in the env vars marked `sync: false` (values are not stored in git).
+
+services:
+  - type: web
+    name: student-hub-rwanda
+    runtime: node
+    plan: starter          # a persistent disk requires a paid instance type
+    region: frankfurt
+    healthCheckPath: /api/health
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      # Auto-generated strong secret on first deploy.
+      - key: JWT_SECRET
+        generateValue: true
+      # Your public URL, e.g. https://student-hub-rwanda.onrender.com
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      # Required on a fresh production database; never use the local default
+      # administrator credentials on a public service.
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
+      # Same Google OAuth Web client as the frontend. Required at build time so
+      # the frontend bundle picks up VITE_GOOGLE_CLIENT_ID.
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: PLATFORM_MOMO_NUMBER
+        sync: false
+      - key: MOMO_ENV
+        value: sandbox
+      - key: MOMO_SUBSCRIPTION_KEY
+        sync: false
+      - key: MOMO_API_USER
+        sync: false
+      - key: MOMO_API_KEY
+        sync: false
+      - key: MOMO_TARGET_ENV
+        value: sandbox
+      - key: MOMO_HISTORY_URL
+        sync: false
+      - key: MOMO_CURRENCY
+        value: EUR
+      - key: MOMO_SANDBOX_AMOUNT
+        value: "1"
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+    disk:
+      name: student-hub-data
+      mountPath: /var/data
+      sizeGB: 1

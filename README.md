@@ -97,4 +97,15 @@ Open `http://localhost:5173` in your browser.
 
 ## 👤 Access
 - **Students**: click **Create Account** to register a new student account.
-- **Administrator**: sign in at `/admin/login` with the seeded account `admin@studenthub.rw` / `Admin@2024` (change it immediately in production).
+- **Administrator (local development only)**: sign in at `/admin/login` with the seeded account `admin@studenthub.rw` / `Admin@2024`.
+
+For production, set `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` before
+the first server start. The application deliberately refuses to create a known
+default administrator account in production.
+
+## Cloudflare Pages deployment
+
+The frontend is prepared for Cloudflare Pages and GitHub deployment. Read
+[CLOUDFLARE_PAGES.md](CLOUDFLARE_PAGES.md) before launch: this project includes
+an API with database and file-upload requirements that cannot run on static
+Pages hosting without a Worker/D1/R2 migration.

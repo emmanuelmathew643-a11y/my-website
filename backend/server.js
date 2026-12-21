@@ -60,8 +60,9 @@ app.use(express.urlencoded({ extended: true }));
 // Broad abuse protection across the API (login has its own stricter lockout)
 app.use('/api', createRateLimiter({ windowMs: 60 * 1000, max: 300, message: 'Too many requests. Please slow down.' }));
 
-// Create uploads directory
-const uploadsDir = path.join(__dirname, 'uploads');
+// Uploads live alongside the database so both sit on the same persistent disk.
+const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : __dirname;
+const uploadsDir = path.join(dataDir, 'uploads');
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 app.use('/uploads', express.static(uploadsDir));
 
