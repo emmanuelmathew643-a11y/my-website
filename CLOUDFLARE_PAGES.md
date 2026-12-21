@@ -44,9 +44,9 @@ Cloudflare embeds `VITE_*` values into the browser bundle. Treat them as public:
 never place passwords, API secrets, JWT secrets, SMTP credentials, or MoMo
 credentials in Pages variables with this prefix.
 
-`frontend/public/_redirects` keeps React routes working when a visitor opens or
-refreshes a deep link. `frontend/public/_headers` adds browser-side hardening
-headers and long-lived caching for hashed build assets.
+Cloudflare Pages serves this React single-page application on deep links when
+there is no top-level `404.html`. `frontend/public/_headers` adds browser-side
+hardening headers and long-lived caching for hashed build assets.
 
 ## 3. Connect a domain and HTTPS
 
