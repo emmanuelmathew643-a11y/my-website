@@ -1,7 +1,8 @@
 // Admin API routes for Student Hub Rwanda (Cloudflare Pages Functions).
 import {
   json, id, readBody, isValidEmail, validatePassword, passwordHash, passwordMatches,
-  signToken, stripPassword, requireUser, requireAdmin, logAudit, saveState, uploadMedia,
+  signToken, verifyToken, stripPassword, requireUser, requireAdmin, logAudit, saveState, uploadMedia,
+  issueResetCode, verifyResetCode, clearResetCode, sendResetCodeViaResend,
 } from './core.js';
 
 function getMonthKey(dateStr) {
@@ -41,6 +42,81 @@ export async function handleAdminRoute({ subPath, method, request, env, state, u
 
     const token = await signToken(env, { id: rec.id, email: rec.email, isAdmin: true }, 28800);
     return json({ success: true, data: { user: stripPassword(rec), token } });
+  }
+
+  // POST /api/admin/forgot-password
+  if (subPath === 'forgot-password' && method === 'POST') {
+    const input = await readBody(request);
+    if (!isValidEmail(input.email)) return json({ success: false, error: 'Please enter a valid email address.' }, 400);
+    const cleanEmail = String(input.email).trim().toLowerCase();
+    const rec = (state.admins || []).find((a) => a.email && a.email.toLowerCase() === cleanEmail);
+    if (!rec) return json({ success: false, error: 'No administrator account is registered with that email address.' }, 404);
+
+    const issued = await issueResetCode(env, 'admin', cleanEmail);
+    if (!issued.ok) {
+      const msg = issued.reason === 'cooldown'
+        ? `Please wait ${issued.retryAfterSeconds}s before requesting another code.`
+        : 'Too many reset requests. Please try again later.';
+      return json({ success: false, error: msg, retry_after: issued.retryAfterSeconds }, 429);
+    }
+
+    const mail = await sendResetCodeViaResend(env, cleanEmail, issued.code, issued.expiresInMinutes);
+    if (!mail.delivered) {
+      await clearResetCode(env, 'admin', cleanEmail);
+      return json({
+        success: false,
+        error: mail.reason === 'not_configured'
+          ? 'Email delivery is not configured yet (add RESEND_API_KEY in Cloudflare Pages Secrets).'
+          : 'Could not send reset code email. Please try again later.',
+      }, 503);
+    }
+
+    logAudit(state, 'system', 'PASSWORD_RESET_REQUESTED', 'admin', `Reset code requested for ${cleanEmail}`);
+    await saveState(env, state);
+    return json({ success: true, data: { sent: true, email: cleanEmail, expires_in_minutes: issued.expiresInMinutes } });
+  }
+
+  // POST /api/admin/verify-reset-code
+  if (subPath === 'verify-reset-code' && method === 'POST') {
+    const input = await readBody(request);
+    if (!isValidEmail(input.email) || !input.code) return json({ success: false, error: 'Email and code are required.' }, 400);
+    const cleanEmail = String(input.email).trim().toLowerCase();
+    const rec = (state.admins || []).find((a) => a.email && a.email.toLowerCase() === cleanEmail);
+    if (!rec) return json({ success: false, error: 'No administrator account is registered with that email address.' }, 404);
+
+    const result = await verifyResetCode(env, 'admin', cleanEmail, input.code);
+    if (!result.ok) {
+      const msg = result.reason === 'too_many_attempts' ? 'Too many incorrect codes. Please request a new one.' : 'That code is incorrect or has expired.';
+      return json({ success: false, error: msg, attempts_left: result.attemptsLeft }, 400);
+    }
+
+    await clearResetCode(env, 'admin', cleanEmail);
+    const reset_token = await signToken(env, { id: rec.id, email: rec.email, purpose: 'password_reset', scope: 'admin' }, 600);
+    logAudit(state, rec.id, 'PASSWORD_RESET_VERIFIED', 'admin', `Reset code verified for ${cleanEmail}`);
+    await saveState(env, state);
+    return json({ success: true, data: { reset_token } });
+  }
+
+  // POST /api/admin/reset-password
+  if (subPath === 'reset-password' && method === 'POST') {
+    const input = await readBody(request);
+    if (!input.reset_token || !input.password) return json({ success: false, error: 'Reset token and new password are required.' }, 400);
+    const pwErr = validatePassword(input.password);
+    if (pwErr) return json({ success: false, error: pwErr }, 400);
+
+    const decoded = await verifyToken(env, input.reset_token);
+    if (!decoded || decoded.purpose !== 'password_reset' || decoded.scope !== 'admin') {
+      return json({ success: false, error: 'This reset session has expired or is invalid. Please request a new code.' }, 400);
+    }
+
+    const rec = (state.admins || []).find((a) => a.id === decoded.id);
+    if (!rec) return json({ success: false, error: 'Administrator not found.' }, 404);
+
+    rec.password = await passwordHash(input.password);
+    await clearResetCode(env, 'admin', rec.email);
+    logAudit(state, rec.id, 'PASSWORD_RESET', 'admin', `Admin password changed for ${rec.email}`);
+    await saveState(env, state);
+    return json({ success: true, data: { message: 'Password updated successfully. You can now sign in.' } });
   }
 
   // POST /api/admin/reports (any authenticated student can submit a report)
@@ -692,6 +768,20 @@ export async function handleAdminRoute({ subPath, method, request, env, state, u
       target.role = input.role;
       await saveState(env, state);
       return json({ success: true, data: stripPassword(target) });
+    }
+    if (seg[1] && seg[2] === 'password' && method === 'PUT') {
+      const input = await readBody(request);
+      const target = state.admins.find((a) => a.id === seg[1]);
+      if (!target) return json({ success: false, error: 'Admin not found' }, 404);
+      if (admin.role !== 'super_admin' && target.id !== admin.id) {
+        return json({ success: false, error: 'Only super admins can change another administrator password.' }, 403);
+      }
+      const pwErr = validatePassword(input.password);
+      if (pwErr) return json({ success: false, error: pwErr }, 400);
+      target.password = await passwordHash(input.password);
+      logAudit(state, admin.id, 'UPDATE', 'admin', `Updated password for admin ${target.email}`);
+      await saveState(env, state);
+      return json({ success: true, data: { message: 'Admin password updated' } });
     }
     if (seg[1] && !seg[2] && method === 'DELETE') {
       const superAdmins = state.admins.filter((a) => a.role === 'super_admin');

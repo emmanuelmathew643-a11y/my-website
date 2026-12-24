@@ -1,8 +1,9 @@
 // Student & Public API routes for Student Hub Rwanda (Cloudflare Pages Functions).
 import {
   json, id, readBody, isValidEmail, validatePassword, passwordHash, passwordMatches,
-  signToken, publicUser, requireUser, requireAdmin, requirePremium, saveState,
+  signToken, verifyToken, publicUser, requireUser, requireAdmin, requirePremium, saveState,
   notifyAdmins, DEFAULT_MARKETPLACE_CATEGORIES,
+  issueResetCode, verifyResetCode, clearResetCode, sendResetCodeViaResend,
   assignMissingReferralCodes, generateReferralCode, linkReferral, evaluateReferral,
   processQualifiedReferrals, getPremiumBonusStatus, isPremiumUser,
   QUALIFY_DAYS, REWARD_DAYS, DAY_MS, FREE_SUB_REFERRALS, PREMIUM_SUB_REFERRALS,
@@ -304,6 +305,74 @@ export async function handlePublicAndStudentRoute({ path, segments, method, requ
       user.password = await passwordHash(input.newPassword);
       await saveState(env, state);
       return json({ success: true, data: { message: 'Password updated successfully' } });
+    }
+
+    if (path === 'auth/forgot-password' && method === 'POST') {
+      const input = await readBody(request);
+      if (!isValidEmail(input.email)) return json({ success: false, error: 'Please enter a valid email address.' }, 400);
+      const cleanEmail = String(input.email).trim().toLowerCase();
+      const rec = state.users.find((u) => u.email && u.email.toLowerCase() === cleanEmail);
+      if (!rec) return json({ success: false, error: 'No account is registered with that email address.' }, 404);
+      if (!rec.password) return json({ success: false, error: 'This account uses Google sign-in. Please continue with Google instead.' }, 400);
+
+      const issued = await issueResetCode(env, 'user', cleanEmail);
+      if (!issued.ok) {
+        const msg = issued.reason === 'cooldown'
+          ? `Please wait ${issued.retryAfterSeconds}s before requesting another code.`
+          : 'Too many reset requests. Please try again later.';
+        return json({ success: false, error: msg, retry_after: issued.retryAfterSeconds }, 429);
+      }
+
+      const mail = await sendResetCodeViaResend(env, cleanEmail, issued.code, issued.expiresInMinutes);
+      if (!mail.delivered) {
+        await clearResetCode(env, 'user', cleanEmail);
+        return json({
+          success: false,
+          error: mail.reason === 'not_configured'
+            ? 'Email delivery is not configured yet (add RESEND_API_KEY in Cloudflare Pages Secrets).'
+            : 'Could not send reset code email. Please try again later.',
+        }, 503);
+      }
+
+      return json({ success: true, data: { sent: true, email: cleanEmail, expires_in_minutes: issued.expiresInMinutes } });
+    }
+
+    if (path === 'auth/verify-reset-code' && method === 'POST') {
+      const input = await readBody(request);
+      if (!isValidEmail(input.email) || !input.code) return json({ success: false, error: 'Email and code are required.' }, 400);
+      const cleanEmail = String(input.email).trim().toLowerCase();
+      const rec = state.users.find((u) => u.email && u.email.toLowerCase() === cleanEmail);
+      if (!rec) return json({ success: false, error: 'No account is registered with that email address.' }, 404);
+
+      const result = await verifyResetCode(env, 'user', cleanEmail, input.code);
+      if (!result.ok) {
+        const msg = result.reason === 'too_many_attempts' ? 'Too many incorrect codes. Please request a new one.' : 'That code is incorrect or has expired.';
+        return json({ success: false, error: msg, attempts_left: result.attemptsLeft }, 400);
+      }
+
+      await clearResetCode(env, 'user', cleanEmail);
+      const reset_token = await signToken(env, { id: rec.id, email: rec.email, purpose: 'password_reset', scope: 'user' }, 600);
+      return json({ success: true, data: { reset_token } });
+    }
+
+    if (path === 'auth/reset-password' && method === 'POST') {
+      const input = await readBody(request);
+      if (!input.reset_token || !input.password) return json({ success: false, error: 'Reset token and new password are required.' }, 400);
+      const pwErr = validatePassword(input.password);
+      if (pwErr) return json({ success: false, error: pwErr }, 400);
+
+      const decoded = await verifyToken(env, input.reset_token);
+      if (!decoded || decoded.purpose !== 'password_reset' || decoded.scope !== 'user') {
+        return json({ success: false, error: 'This reset session has expired or is invalid. Please request a new code.' }, 400);
+      }
+
+      const rec = state.users.find((u) => u.id === decoded.id);
+      if (!rec) return json({ success: false, error: 'User not found.' }, 404);
+
+      rec.password = await passwordHash(input.password);
+      await clearResetCode(env, 'user', rec.email);
+      await saveState(env, state);
+      return json({ success: true, data: { message: 'Password updated successfully. You can now sign in.' } });
     }
   }
 

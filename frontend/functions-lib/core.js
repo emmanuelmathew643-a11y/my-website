@@ -529,6 +529,148 @@ export async function uploadMedia(request, env, actorId) {
   });
 }
 
+// ---------- Password Reset (D1 + Resend Email API) ----------
+const RESET_TTL_MS = 10 * 60 * 1000;
+const RESET_COOLDOWN_MS = 60 * 1000;
+const RESET_WINDOW_MS = 60 * 60 * 1000;
+const RESET_MAX_REQUESTS = 5;
+const RESET_MAX_ATTEMPTS = 5;
+
+async function ensureResetTable(env) {
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS reset_codes (key TEXT PRIMARY KEY, code_hash TEXT NOT NULL, expires_at INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, sent_at INTEGER NOT NULL, request_count INTEGER NOT NULL DEFAULT 1, window_start INTEGER NOT NULL)'
+  ).run();
+}
+
+async function sha256Hex(value) {
+  const buf = await crypto.subtle.digest('SHA-256', encoder.encode(value));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function generateSixDigitCode() {
+  const arr = new Uint32Array(1);
+  crypto.getRandomValues(arr);
+  return String(arr[0] % 1000000).padStart(6, '0');
+}
+
+export async function issueResetCode(env, scope, email) {
+  await ensureResetTable(env);
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const key = `${scope}:${cleanEmail}`;
+  const now = Date.now();
+  const existing = await env.DB.prepare('SELECT * FROM reset_codes WHERE key = ?').bind(key).first();
+
+  if (existing && now - existing.sent_at < RESET_COOLDOWN_MS) {
+    return {
+      ok: false,
+      reason: 'cooldown',
+      retryAfterSeconds: Math.ceil((RESET_COOLDOWN_MS - (now - existing.sent_at)) / 1000),
+    };
+  }
+
+  let requestCount = 0;
+  let windowStart = now;
+  if (existing && now - existing.window_start < RESET_WINDOW_MS) {
+    if (existing.request_count >= RESET_MAX_REQUESTS) {
+      return {
+        ok: false,
+        reason: 'rate_limited',
+        retryAfterSeconds: Math.ceil((RESET_WINDOW_MS - (now - existing.window_start)) / 1000),
+      };
+    }
+    requestCount = existing.request_count;
+    windowStart = existing.window_start;
+  }
+
+  const code = generateSixDigitCode();
+  const codeHash = await sha256Hex(`${key}:${code}`);
+
+  await env.DB.prepare(
+    'INSERT INTO reset_codes (key, code_hash, expires_at, attempts, sent_at, request_count, window_start) VALUES (?, ?, ?, 0, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET code_hash = excluded.code_hash, expires_at = excluded.expires_at, attempts = 0, sent_at = excluded.sent_at, request_count = excluded.request_count, window_start = excluded.window_start'
+  )
+    .bind(key, codeHash, now + RESET_TTL_MS, now, requestCount + 1, windowStart)
+    .run();
+
+  return { ok: true, code, expiresInMinutes: RESET_TTL_MS / 60000 };
+}
+
+export async function verifyResetCode(env, scope, email, code) {
+  await ensureResetTable(env);
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const key = `${scope}:${cleanEmail}`;
+  const rec = await env.DB.prepare('SELECT * FROM reset_codes WHERE key = ?').bind(key).first();
+  const now = Date.now();
+
+  if (!rec || rec.expires_at <= now) {
+    await env.DB.prepare('DELETE FROM reset_codes WHERE key = ?').bind(key).run();
+    return { ok: false, reason: 'invalid' };
+  }
+
+  if (rec.attempts >= RESET_MAX_ATTEMPTS) {
+    await env.DB.prepare('DELETE FROM reset_codes WHERE key = ?').bind(key).run();
+    return { ok: false, reason: 'too_many_attempts' };
+  }
+
+  const candidateHash = await sha256Hex(`${key}:${String(code || '').trim()}`);
+  if (candidateHash !== rec.code_hash) {
+    const nextAttempts = rec.attempts + 1;
+    if (nextAttempts >= RESET_MAX_ATTEMPTS) {
+      await env.DB.prepare('DELETE FROM reset_codes WHERE key = ?').bind(key).run();
+      return { ok: false, reason: 'too_many_attempts' };
+    }
+    await env.DB.prepare('UPDATE reset_codes SET attempts = ? WHERE key = ?').bind(nextAttempts, key).run();
+    return { ok: false, reason: 'invalid', attemptsLeft: RESET_MAX_ATTEMPTS - nextAttempts };
+  }
+
+  return { ok: true };
+}
+
+export async function clearResetCode(env, scope, email) {
+  await ensureResetTable(env);
+  const key = `${scope}:${String(email || '').trim().toLowerCase()}`;
+  await env.DB.prepare('DELETE FROM reset_codes WHERE key = ?').bind(key).run();
+}
+
+export async function sendResetCodeViaResend(env, toEmail, code, expiresInMinutes = 10) {
+  const apiKey = String(env.RESEND_API_KEY || '').trim();
+  if (!apiKey) {
+    return { delivered: false, reason: 'not_configured' };
+  }
+  const from = String(env.RESEND_FROM || 'Student Hub Rwanda <onboarding@resend.dev>').trim();
+  const html = `
+    <div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:16px">
+      <h2 style="margin:0 0 12px;color:#0f172a">Student Hub Rwanda</h2>
+      <p style="margin:0 0 16px;color:#475569;font-size:14px">Use this verification code to reset your password. It expires in ${expiresInMinutes} minutes.</p>
+      <div style="font-size:28px;font-weight:800;letter-spacing:6px;text-align:center;padding:16px;background:#f8fafc;border-radius:12px;color:#2563eb">${code}</div>
+      <p style="margin:16px 0 0;color:#94a3b8;font-size:12px">If you did not request this password reset, you can safely ignore this email.</p>
+    </div>
+  `;
+
+  try {
+    const resp = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from,
+        to: [toEmail],
+        subject: 'Your Student Hub Rwanda password reset code',
+        text: `Your Student Hub Rwanda password reset code is: ${code}\n\nThis code expires in ${expiresInMinutes} minutes.`,
+        html,
+      }),
+    });
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => '');
+      return { delivered: false, reason: `provider_error:${resp.status}`, error: errText };
+    }
+    return { delivered: true };
+  } catch (err) {
+    return { delivered: false, reason: 'network_error', error: err?.message };
+  }
+}
+
 // ---------- Referrals Engine ----------
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

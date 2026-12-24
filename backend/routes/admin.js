@@ -1263,6 +1263,24 @@ router.put('/admins/:id/role', authMiddleware, adminMiddleware, (req, res) => {
   } catch (err) { res.status(500).json({ success: false, error: err.message }); }
 });
 
+// PUT /api/admin/admins/:id/password
+router.put('/admins/:id/password', authMiddleware, adminMiddleware, (req, res) => {
+  try {
+    const store = db.getStore();
+    const idx = (store.admins || []).findIndex(a => a.id === req.params.id);
+    if (idx === -1) return res.status(404).json({ success: false, error: 'Admin not found' });
+    if (req.admin.role !== 'super_admin' && store.admins[idx].id !== req.admin.id) {
+      return res.status(403).json({ success: false, error: 'Only super admins can change another administrator password.' });
+    }
+    const pwError = validatePassword(req.body?.password);
+    if (pwError) return res.status(400).json({ success: false, error: pwError });
+    store.admins[idx].password = bcrypt.hashSync(req.body.password, 10);
+    db.save();
+    logAudit(req.user.id, 'UPDATE', 'admin', `Updated password for admin ${store.admins[idx].email}`);
+    res.json({ success: true, data: { message: 'Admin password updated' } });
+  } catch (err) { res.status(500).json({ success: false, error: err.message }); }
+});
+
 // DELETE /api/admin/admins/:id
 router.delete('/admins/:id', authMiddleware, adminMiddleware, (req, res) => {
   try {
