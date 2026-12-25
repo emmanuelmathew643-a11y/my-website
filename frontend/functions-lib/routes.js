@@ -11,6 +11,9 @@ import {
 import {
   VERIFIED_RWANDA_PLACES, geocodeRwanda, reverseGeocodeRwanda, estimateRwandaTransport,
 } from './transport.js';
+import {
+  getMomoConfig, verifyMomoAccountHolder, fetchMomoRecentTransactions,
+} from './momo.js';
 
 // ---------- Google Token Verification ----------
 async function verifyGoogleIdentity(env, { id_token, access_token }) {
@@ -816,13 +819,70 @@ export async function handlePublicAndStudentRoute({ path, segments, method, requ
       return json({ success: true, data: { insights, totalExpenses, byCategory, budget } });
     }
     if (path === 'budget/momo/transactions' && method === 'GET') {
-      return json({ success: true, data: { connected: false, credentialsConfigured: false, transactions: [], pending: [], pendingCount: 0 } });
+      const cfg = getMomoConfig(env);
+      if (!Array.isArray(state.momo_transactions)) state.momo_transactions = [];
+      const refresh = url.searchParams.get('refresh') === '1' || url.searchParams.get('refresh') === 'true';
+      let mine = state.momo_transactions.filter((t) => t.user_id === user.id);
+      if ((mine.length === 0 || refresh) && cfg.hasLiveHistory) {
+        const fetched = await fetchMomoRecentTransactions(env, { phone: user?.phone || user?.momo_link?.msisdn, limit: 10 });
+        const existingRefs = new Set(mine.map((t) => t.external_reference));
+        const imported = fetched
+          .filter((t) => !existingRefs.has(t.external_reference))
+          .map((t) => ({ ...t, id: id(), user_id: user.id, status: 'pending', category: null, created_at: new Date().toISOString() }));
+        if (imported.length) {
+          state.momo_transactions.unshift(...imported);
+          await saveState(env, state);
+          mine = state.momo_transactions.filter((t) => t.user_id === user.id);
+        }
+      }
+      const pending = mine.filter((t) => t.status === 'pending');
+      return json({
+        success: true,
+        data: { connected: cfg.hasLiveHistory, credentialsConfigured: cfg.isConfigured, transactions: mine, pending, pendingCount: pending.length },
+      });
+    }
+    if (segments[1] === 'momo' && segments[2] === 'transactions' && segments[3] && segments[4] === 'categorize' && method === 'POST') {
+      const input = await readBody(request);
+      if (!input.category) return json({ success: false, error: 'Category is required' }, 400);
+      if (!Array.isArray(state.momo_transactions)) state.momo_transactions = [];
+      const tx = state.momo_transactions.find((t) => t.id === segments[3] && t.user_id === user.id);
+      if (!tx) return json({ success: false, error: 'Transaction not found' }, 404);
+      if (tx.status === 'categorized') return json({ success: false, error: 'Transaction already categorised' }, 400);
+      let budget = state.budgets.find((b) => b.user_id === user.id);
+      if (!budget) {
+        budget = { id: id(), user_id: user.id, balance: 0, monthly_budget: 0, currency: 'RWF', updated_at: new Date().toISOString() };
+        state.budgets.push(budget);
+      }
+      const amount = Number(tx.amount) || 0;
+      if (tx.type === 'received') {
+        budget.balance = Number(budget.balance || 0) + amount;
+      } else {
+        state.expenses.unshift({
+          id: id(), user_id: user.id, amount, category: input.category,
+          description: tx.description ? `${tx.description} • ${tx.party}` : `MTN MoMo payment to ${tx.party}`,
+          date: tx.occurred_at || new Date().toISOString(),
+        });
+        budget.balance = Number(budget.balance || 0) - amount;
+      }
+      budget.updated_at = new Date().toISOString();
+      tx.status = 'categorized';
+      tx.category = input.category;
+      tx.categorized_at = new Date().toISOString();
+      await saveState(env, state);
+      return json({ success: true, data: { transaction: tx, budget } });
     }
     if (path === 'budget/momo/verify' && method === 'GET') {
-      return json({ success: true, data: user?.momo_link || null, configured: false });
+      const cfg = getMomoConfig(env);
+      return json({ success: true, data: user?.momo_link || null, configured: cfg.isConfigured });
     }
     if (path === 'budget/momo/verify' && method === 'POST') {
-      return json({ success: false, error: 'Live MTN MoMo API credentials are not configured on this deployment. Log expenses manually above.' }, 400);
+      const input = await readBody(request);
+      if (!input.msisdn) return json({ success: false, error: 'MoMo number is required' }, 400);
+      const result = await verifyMomoAccountHolder(env, input.msisdn);
+      if (!result.success) return json({ success: false, error: result.error }, 400);
+      user.momo_link = { msisdn: result.msisdn, name: result.name, verified_at: new Date().toISOString() };
+      await saveState(env, state);
+      return json({ success: true, data: user.momo_link });
     }
     if (path === 'budget/momo/verify' && method === 'DELETE') {
       delete user.momo_link;
