@@ -439,6 +439,18 @@ export default function Landing() {
             </div>
           </div>
         </section>
+        {/* Footer */}
+        <footer className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <span>© {new Date().getFullYear()} {siteName || 'Student Hub Rwanda'}</span>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy" className="hover:text-blue-600 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-blue-600 transition-colors">
+              Terms of Service
+            </Link>
+          </div>
+        </footer>
       </main>
     </div>
   );

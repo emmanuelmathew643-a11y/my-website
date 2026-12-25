@@ -175,6 +175,15 @@ export default function Login() {
                 Create Account
               </Link>
             </div>
+            <div className="mt-3 flex items-center justify-center gap-3 text-[11px] text-slate-400">
+              <Link to="/privacy" className="hover:text-blue-600 hover:underline">
+                Privacy Policy
+              </Link>
+              <span>•</span>
+              <Link to="/terms" className="hover:text-blue-600 hover:underline">
+                Terms of Service
+              </Link>
+            </div>
           </div>
         </div>
       </div>
